@@ -1,4 +1,4 @@
-export { Capitalize, ReverseString, Calculator, caesarCipher};
+export { Capitalize, ReverseString, Calculator, caesarCipher, analyzeArray};
 
 const Capitalize = (str) => {
     str = str.toLowerCase();
@@ -56,5 +56,17 @@ const ShiftCharCode = (code, shiftAmount) => {
         return code;
 }
 
-caesarCipher("abcdefghijklmnopqrstuvwxyz,ABCDEFGHIJKLMNOPQRSTUVWXYZ", 0);
+const analyzeArray = (numArray) => {
+    let sum = numArray.reduce((acc, num) => acc + num, 0);
+    let length = numArray.length;
+    let average = sum / length;
+    let min = numArray.reduce((min, num) => {return (min || Number.MAX_SAFE_INTEGER) > num ? num : min}, 0);
+    let max = numArray.reduce((max, num) => {return (max || 0) < num ? num : max}, 0);
 
+    // console.log("sum ->" + sum);
+    // console.log("average ->" + average);
+    // console.log("min ->" + min);
+    // console.log("max ->" + max);
+
+    return {length, average, min, max};
+}

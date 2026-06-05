@@ -1,4 +1,4 @@
-import {Capitalize, ReverseString, Calculator, caesarCipher} from "./testing-practice.js";
+import {Capitalize, ReverseString, Calculator, caesarCipher, analyzeArray} from "./testing-practice.js";
 
 test('john -> John', () => {
     expect(Capitalize("john")).toBe("John");
@@ -32,6 +32,10 @@ test('divide 4 / 0 = Infinity', () => {
     expect(calc.div(4, 0)).toBe(Infinity);
 });
 
-test('caesarCipher for: I... ate, an apple -> U... mfq, mz mbbxq', () => {
+test('caesarCipher with the shift value 12: I... ate, an apple -> U... mfq, mz mbbxq', () => {
     expect(caesarCipher("I... ate, an apple", 12)).toBe("U... mfq, mz mbbxq");
 });
+
+test('analyzeArray [2,3,4,5,6] -> length = 5, average = 4, min = 2, max = 6', () => {
+    expect(analyzeArray([2,3,4,5,6])).toEqual({length: 5, average: 4, min: 2, max:6});
+})
